@@ -47,7 +47,7 @@ Discord Rich Presence with the game's name and icon, join buttons and your Roblo
 
 ### Playtime tracking
 
-Every game you play is tracked, with total playtime, a recap when you leave a game, break reminders and a performance log of CPU, GPU and memory use for each session.
+Every game you play is tracked, with total playtime, a recap when you leave a game, break reminders and a performance log of CPU, GPU and memory use.
 
 <p align="center">
     <img src="Images/readme/playtime.png" width="760" alt="Playtime page">
@@ -55,7 +55,7 @@ Every game you play is tracked, with total playtime, a recap when you leave a ga
 
 ### Quick Play
 
-Search for any game by name, link or place ID, browse its places and public servers and jump straight in. Rejoin your last server or continue one of your recent games in one click.
+Search for any game by name, link or place ID, browse its places and public servers and join them.
 
 <p align="center">
     <img src="Images/readme/quickplay.png" width="760" alt="Quick Play page">
@@ -63,7 +63,7 @@ Search for any game by name, link or place ID, browse its places and public serv
 
 ### Make it yours
 
-Mica, Acrylic or Aero window effects, accent colors with a color picker, custom fonts and backgrounds that can be a solid color, a gradient with as many colors as you want, or an image. The loading window has its own styles too, including a Roblox 2025 look and fully custom themes.
+Mica, Acrylic or Aero window effects, accent colors with a color picker, custom fonts and backgrounds that can be a solid color, a gradient with as many colors as you want, or an image.
 
 <p align="center">
     <img src="Images/readme/appearance.png" width="760" alt="Appearance settings">
@@ -72,9 +72,8 @@ Mica, Acrylic or Aero window effects, accent colors with a color picker, custom 
 ## Features
 
 - Hassle-free Discord Rich Presence to let your friends know what you're playing at a glance, including in Roblox Studio
-- Simple support for modding of content files for customizability (death sound, mouse cursor, Shift Lock icon, etc)
-- Mod generator to recolor Roblox's UI icons, cursors and the Shift Lock icon with your own gradient
-- Color mods, cursor sets and mod packs you can share with friends
+- Mod generator to recolor Roblox's UI icons
+- Color mods, cursor sets and mod packs you can share with people
 - See where your server is geographically located (courtesy of [RoValra](https://www.rovalra.com) and [ipinfo.io](https://ipinfo.io)) and how long it has been running
 - Region selector to join servers near you, or browse a game's servers by city
 - Find a better server with lower ping from the tray menu, without leaving the game
@@ -84,18 +83,17 @@ Mica, Acrylic or Aero window effects, accent colors with a color picker, custom 
 - Game profiles to use different settings for specific games
 - Run multiple Roblox instances at the same time
 - Battery mode that lowers the frame rate and graphics while your laptop is unplugged
-- Mute Roblox while it's in the background, plus keyboard shortcuts to mute, switch servers or open your screenshots
+- Mute Roblox while it's in the background
 - Automatically rejoin your server after being kicked for inactivity
 - Playtime tracking for every game, with session recaps, break reminders and a performance log
 - Rejoin your recently played games right from the launch menu
-- Window control for games made for Funkstrap, with a permission list for every game that uses it
-- Fast Flag profiles, with a warning for flags that aren't on the Roblox allowlist
-- Fast Flag history to go back to an earlier version of your flags
+- Window control for games made for Funkstrap
+- Fast Flag profiles
+- Fast Flag history
 - Switch Roblox channels, block Roblox updates or keep Roblox in a fixed install folder
 - Crosshair overlay, SOCD (snap tap), borderless windowed mode and custom window titles
-- Cache cleaner to free up disk space
-- Accent themes with a color picker, custom fonts, gradient and image backgrounds and window effects
-- Import your settings from other bootstrappers, or back everything up into a single file
+- Cache cleaner
+- Import your settings from other bootstrappers
 
 See [docs/FEATURES.md](docs/FEATURES.md) for the full list.
 
