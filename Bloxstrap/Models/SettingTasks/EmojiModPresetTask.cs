@@ -27,6 +27,8 @@ namespace Bloxstrap.Models.SettingTasks
                 OriginalState = query.FirstOrDefault().Key;
         }
 
+        public static Task? Pending { get; private set; }
+
         public override void Execute()
         {
             const string LOG_IDENT = "EmojiModPresetTask::Execute";
@@ -35,28 +37,32 @@ namespace Bloxstrap.Models.SettingTasks
 
             if (NewState != EmojiType.Default && (query is null || query.FirstOrDefault().Key != NewState))
             {
-                try
+                var state = NewState;
+
+                Pending = Task.Run(async () =>
                 {
-                    string url = NewState.GetUrl();
-                    byte[] font = Task.Run(() => App.HttpClient.GetByteArrayAsync(url)).GetAwaiter().GetResult();
+                    try
+                    {
+                        byte[] font = await App.HttpClient.GetByteArrayAsync(state.GetUrl());
 
-                    Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
-                    Filesystem.AssertReadOnly(_filePath);
-                    File.WriteAllBytes(_filePath, font);
+                        Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
+                        Filesystem.AssertReadOnly(_filePath);
+                        File.WriteAllBytes(_filePath, font);
 
-                    OriginalState = NewState;
-                }
-                catch (Exception ex)
-                {
-                    App.Logger.WriteException(LOG_IDENT, ex);
+                        OriginalState = state;
+                    }
+                    catch (Exception ex)
+                    {
+                        App.Logger.WriteException(LOG_IDENT, ex);
 
-                    Frontend.ShowConnectivityDialog(
-                        String.Format(Strings.Dialog_Connectivity_UnableToConnect, "GitHub"),
-                        $"{Strings.Menu_Mods_Presets_EmojiType_Error}\n\n{Strings.Dialog_Connectivity_TryAgainLater}",
-                        MessageBoxImage.Warning,
-                        ex
-                    );
-                }
+                        _ = Application.Current.Dispatcher.BeginInvoke(() => Frontend.ShowConnectivityDialog(
+                            String.Format(Strings.Dialog_Connectivity_UnableToConnect, "GitHub"),
+                            $"{Strings.Menu_Mods_Presets_EmojiType_Error}\n\n{Strings.Dialog_Connectivity_TryAgainLater}",
+                            MessageBoxImage.Warning,
+                            ex
+                        ));
+                    }
+                });
             }
             else if (query is not null && query.Any())
             {
