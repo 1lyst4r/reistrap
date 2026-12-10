@@ -394,6 +394,8 @@ namespace Bloxstrap.UI.Elements.Settings
 
         private void WpfUiWindow_Closed(object sender, EventArgs e)
         {
+            Bloxstrap.Models.SettingTasks.EmojiModPresetTask.Pending?.Wait();
+
             if (_viewModel.LaunchAfterClose != LaunchMode.None)
                 LaunchHandler.LaunchRoblox(_viewModel.LaunchAfterClose);
             else if (App.LaunchSettings.TestModeFlag.Active && !_viewModel.RestartRequested)

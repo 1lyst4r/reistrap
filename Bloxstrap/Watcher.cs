@@ -58,7 +58,11 @@ namespace Bloxstrap
 
         private bool _robloxMuted;
 
-        public static string MuteMarker => Path.Combine(Paths.Base, "roblox-muted");
+        private bool _staleMute;
+
+        private string MuteMarker => Path.Combine(Paths.Base, $"roblox-muted-{_watcherData!.ProcessId}");
+
+        public static bool HasMuteMarkers() => Directory.Exists(Paths.Base) && Directory.EnumerateFiles(Paths.Base, "roblox-muted-*").Any();
 
         private DateTime _nextMuteAttempt;
 
@@ -208,9 +212,11 @@ namespace Bloxstrap
             if (!String.IsNullOrWhiteSpace(settings.RobloxCpuAffinity))
                 SetRobloxAffinity(settings.RobloxCpuAffinity);
 
-            _robloxMuted = File.Exists(MuteMarker);
+            RemoveOrphanedMuteMarkers();
 
-            if (_robloxMuted || !String.IsNullOrEmpty(settings.RobloxWindowTitle) || settings.RobloxBorderless || settings.CrosshairEnabled || settings.ThrottleInBackground || settings.MuteInBackground || anyProfileCrosshair || gameWindowInfo || _customIcon is not null)
+            _staleMute = File.Exists(MuteMarker);
+
+            if (_staleMute || !String.IsNullOrEmpty(settings.RobloxWindowTitle) || settings.RobloxBorderless || settings.CrosshairEnabled || settings.ThrottleInBackground || settings.MuteInBackground || anyProfileCrosshair || gameWindowInfo || _customIcon is not null)
                 StartWindowFeatures(settings.CrosshairEnabled || anyProfileCrosshair);
 
             _notifyIcon = new(this);
@@ -219,6 +225,31 @@ namespace Bloxstrap
                 WindowControl.ShowNotification = (title, caption, duration) => _notifyIcon.ShowAlert(title, caption, duration, null);
 
             StartHotkeys();
+        }
+
+        private static void RemoveOrphanedMuteMarkers()
+        {
+            const string LOG_IDENT = "Watcher::RemoveOrphanedMuteMarkers";
+
+            if (!Directory.Exists(Paths.Base))
+                return;
+
+            var running = Utilities.GetProcessesSafe().Select(x => x.Id).ToHashSet();
+
+            foreach (string file in Directory.EnumerateFiles(Paths.Base, "roblox-muted-*"))
+            {
+                if (int.TryParse(Path.GetFileName(file)["roblox-muted-".Length..], out int pid) && running.Contains(pid))
+                    continue;
+
+                try
+                {
+                    File.Delete(file);
+                }
+                catch (Exception ex)
+                {
+                    App.Logger.WriteException(LOG_IDENT, ex);
+                }
+            }
         }
 
         private void StartHotkeys()
@@ -290,7 +321,7 @@ namespace Bloxstrap
         {
             bool muted = _manualMute || _backgroundMute;
 
-            if (muted == _robloxMuted || DateTime.Now < _nextMuteAttempt)
+            if ((muted == _robloxMuted && !_staleMute) || DateTime.Now < _nextMuteAttempt)
                 return;
 
             _nextMuteAttempt = DateTime.Now.AddSeconds(2);
@@ -301,7 +332,17 @@ namespace Bloxstrap
                     return;
 
                 _robloxMuted = muted;
+                _staleMute = false;
+            }
+            catch (Exception ex)
+            {
+                App.Logger.WriteException("Watcher::UpdateMute", ex);
+                _nextMuteAttempt = DateTime.MaxValue;
+                return;
+            }
 
+            try
+            {
                 if (muted)
                     File.WriteAllText(MuteMarker, "");
                 else
@@ -310,7 +351,6 @@ namespace Bloxstrap
             catch (Exception ex)
             {
                 App.Logger.WriteException("Watcher::UpdateMute", ex);
-                _nextMuteAttempt = DateTime.MaxValue;
             }
         }
 
@@ -916,6 +956,18 @@ namespace Bloxstrap
                     try
                     {
                         AudioSessions.SetMuted(_watcherData!.ProcessId, false);
+                    }
+                    catch (Exception ex)
+                    {
+                        App.Logger.WriteException("Watcher::Dispose", ex);
+                    }
+                }
+
+                if (_robloxMuted || _staleMute)
+                {
+                    try
+                    {
+                        File.Delete(MuteMarker);
                     }
                     catch (Exception ex)
                     {
