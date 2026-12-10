@@ -121,6 +121,7 @@ namespace Bloxstrap
             foreach (var entry in archive.Entries.Where(x => !String.IsNullOrEmpty(x.Name)))
             {
                 string? target = null;
+                bool relock = false;
 
                 if (entry.FullName.StartsWith(AppFolder, StringComparison.Ordinal))
                 {
@@ -132,6 +133,8 @@ namespace Bloxstrap
                 }
                 else if (entry.FullName == RobloxSettingsEntry && !Process.GetProcessesByName(App.RobloxPlayerAppName).Any())
                 {
+                    relock = File.Exists(RobloxSettingsTask.FileLocation) && File.GetAttributes(RobloxSettingsTask.FileLocation).HasFlag(FileAttributes.ReadOnly);
+
                     if (File.Exists(RobloxSettingsTask.FileLocation))
                         File.SetAttributes(RobloxSettingsTask.FileLocation, FileAttributes.Normal);
 
@@ -140,6 +143,9 @@ namespace Bloxstrap
 
                 if (target is not null)
                     ExtractEntry(entry, target);
+
+                if (relock)
+                    File.SetAttributes(target!, File.GetAttributes(target!) | FileAttributes.ReadOnly);
             }
         }
     }
