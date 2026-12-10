@@ -27,7 +27,7 @@ namespace Bloxstrap.Models.SettingTasks
                 OriginalState = query.FirstOrDefault().Key;
         }
 
-        public override async void Execute()
+        public override void Execute()
         {
             const string LOG_IDENT = "EmojiModPresetTask::Execute";
 
@@ -37,14 +37,12 @@ namespace Bloxstrap.Models.SettingTasks
             {
                 try
                 {
-                    var response = await App.HttpClient.GetAsync(NewState.GetUrl());
-
-                    response.EnsureSuccessStatusCode();
+                    string url = NewState.GetUrl();
+                    byte[] font = Task.Run(() => App.HttpClient.GetByteArrayAsync(url)).GetAwaiter().GetResult();
 
                     Directory.CreateDirectory(Path.GetDirectoryName(_filePath)!);
-
-                    await using var fileStream = new FileStream(_filePath, FileMode.Create);
-                    await response.Content.CopyToAsync(fileStream);
+                    Filesystem.AssertReadOnly(_filePath);
+                    File.WriteAllBytes(_filePath, font);
 
                     OriginalState = NewState;
                 }

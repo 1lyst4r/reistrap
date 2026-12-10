@@ -869,7 +869,7 @@ namespace Bloxstrap
                     autoclosePids.Add(pid);
             }
 
-            bool usesWindowFeatures = App.Settings.Prop.CrosshairEnabled || App.Settings.Prop.RobloxBorderless || App.Settings.Prop.ThrottleInBackground || App.Settings.Prop.SocdEnabled || App.Settings.Prop.CloseCrashHandler || !String.IsNullOrWhiteSpace(App.Settings.Prop.RobloxCpuAffinity) || App.Settings.Prop.RobloxWindowIcon != RobloxWindowIcon.Default || App.Settings.Prop.MemoryTrimmer || App.Settings.Prop.BreakReminderMinutes > 0 || !String.IsNullOrEmpty(App.Settings.Prop.RobloxWindowTitle) || App.Settings.Prop.GameProfiles.Any(x => x.Crosshair == ProfileToggle.On) || App.Settings.Prop.MuteInBackground || !String.IsNullOrEmpty(App.Settings.Prop.HotkeyMute) || !String.IsNullOrEmpty(App.Settings.Prop.HotkeyScreenshots);
+            bool usesWindowFeatures = App.Settings.Prop.CrosshairEnabled || App.Settings.Prop.RobloxBorderless || App.Settings.Prop.ThrottleInBackground || App.Settings.Prop.SocdEnabled || App.Settings.Prop.CloseCrashHandler || !String.IsNullOrWhiteSpace(App.Settings.Prop.RobloxCpuAffinity) || App.Settings.Prop.RobloxWindowIcon != RobloxWindowIcon.Default || App.Settings.Prop.MemoryTrimmer || App.Settings.Prop.BreakReminderMinutes > 0 || !String.IsNullOrEmpty(App.Settings.Prop.RobloxWindowTitle) || App.Settings.Prop.GameProfiles.Any(x => x.Crosshair == ProfileToggle.On) || App.Settings.Prop.MuteInBackground || File.Exists(Watcher.MuteMarker) || !String.IsNullOrEmpty(App.Settings.Prop.HotkeyMute) || !String.IsNullOrEmpty(App.Settings.Prop.HotkeyScreenshots);
 
             if (App.Settings.Prop.EnableActivityTracking || App.Settings.Prop.ExplainCrashes || App.Settings.Prop.SortScreenshots || App.LaunchSettings.TestModeFlag.Active || autoclosePids.Any() || usesWindowFeatures || _restoreRobloxSettings is not null)
             {
@@ -1059,7 +1059,7 @@ namespace Bloxstrap
 #if !DEBUG_UPDATER
             var releaseInfo = await App.GetLatestRelease();
 
-            if (releaseInfo is null)
+            if (releaseInfo is null || Updater.GetAsset(releaseInfo) is null)
                 return false;
 
             var versionComparison = Utilities.CompareVersions(App.Version, releaseInfo.TagName);
@@ -1090,7 +1090,7 @@ namespace Bloxstrap
 
                 File.Copy(Paths.Process, downloadLocation, true);
 #else
-                var asset = releaseInfo.Assets![0];
+                var asset = Updater.GetAsset(releaseInfo)!;
 
                 string downloadLocation = Path.Combine(Paths.TempUpdates, asset.Name);
 

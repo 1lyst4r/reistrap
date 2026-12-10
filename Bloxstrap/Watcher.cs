@@ -58,6 +58,8 @@ namespace Bloxstrap
 
         private bool _robloxMuted;
 
+        public static string MuteMarker => Path.Combine(Paths.Base, "roblox-muted");
+
         private DateTime _nextMuteAttempt;
 
         private bool _manualMute;
@@ -206,7 +208,9 @@ namespace Bloxstrap
             if (!String.IsNullOrWhiteSpace(settings.RobloxCpuAffinity))
                 SetRobloxAffinity(settings.RobloxCpuAffinity);
 
-            if (!String.IsNullOrEmpty(settings.RobloxWindowTitle) || settings.RobloxBorderless || settings.CrosshairEnabled || settings.ThrottleInBackground || settings.MuteInBackground || anyProfileCrosshair || gameWindowInfo || _customIcon is not null)
+            _robloxMuted = File.Exists(MuteMarker);
+
+            if (_robloxMuted || !String.IsNullOrEmpty(settings.RobloxWindowTitle) || settings.RobloxBorderless || settings.CrosshairEnabled || settings.ThrottleInBackground || settings.MuteInBackground || anyProfileCrosshair || gameWindowInfo || _customIcon is not null)
                 StartWindowFeatures(settings.CrosshairEnabled || anyProfileCrosshair);
 
             _notifyIcon = new(this);
@@ -293,8 +297,15 @@ namespace Bloxstrap
 
             try
             {
-                if (AudioSessions.SetMuted(_watcherData!.ProcessId, muted) > 0)
-                    _robloxMuted = muted;
+                if (AudioSessions.SetMuted(_watcherData!.ProcessId, muted) == 0)
+                    return;
+
+                _robloxMuted = muted;
+
+                if (muted)
+                    File.WriteAllText(MuteMarker, "");
+                else
+                    File.Delete(MuteMarker);
             }
             catch (Exception ex)
             {
@@ -374,11 +385,10 @@ namespace Bloxstrap
                     }
 
                     if (settings.MuteInBackground)
-                    {
                         _backgroundMute = !foreground;
-                        UpdateMute();
-                    }
                 }
+
+                UpdateMute();
 
                 if (_crosshair is not null)
                 {
