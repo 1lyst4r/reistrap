@@ -108,6 +108,17 @@ See [docs/FEATURES.md](docs/FEATURES.md) for the full list.
 **A:** No, it shouldn't. **reistrap** doesn't interact with the Roblox client in the same way that exploits do, and never will.
 [Read more about that here.](https://bloxstraplabs.com/wiki/info/bloxstrap-and-bans)
 
+**Q: Does Roblox allow these features?**
+
+**A:** Roblox has said that bootstrappers, launchers, and browser extensions must follow its Terms of Use. Some reistrap features could conflict with them:
+
+- Multi-instance launching
+- Replacing Roblox's cursor, font, and other in-app assets with mods
+- Switching Roblox channels and blocking or pinning Roblox updates
+- Closing Roblox's crash handler
+
+Roblox hasn't said what happens to players who use these features. Use them at your own risk. For the current rules, read Roblox's [post on third-party apps, launchers, and extensions](https://devforum.roblox.com/t/a-reminder-about-third-party-apps-launchers-and-extensions/5027773).
+
 ## Installing
 Download the [latest release](https://github.com/1lyst4r/reistrap/releases/latest) of **reistrap**, and run it. Configure your preferences if needed, and install. That's about it!
 
