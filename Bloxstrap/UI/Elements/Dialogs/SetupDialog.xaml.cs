@@ -369,6 +369,7 @@ namespace Bloxstrap.UI.Elements.Dialogs
             {
                 App.Settings.Save();
                 App.FastFlags.Save();
+                PolicyNotice.Show();
             }
 
             App.State.Prop.ShowWelcome = false;

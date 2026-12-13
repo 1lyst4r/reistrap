@@ -186,6 +186,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             }
 
             OnPropertyChanged(nameof(SkyboxStatus));
+            PolicyNotice.Show();
         }
 
         private void RemoveSkybox()
@@ -412,6 +413,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
                 Frontend.ShowMessageBox(Strings.Menu_Mods_ColorMods_NoOriginals, MessageBoxImage.Warning);
             else
                 Frontend.ShowMessageBox(Strings.Menu_Mods_ColorMods_Generated, MessageBoxImage.Information);
+
+            PolicyNotice.Show();
         }
 
         private void RemoveColorMods()
@@ -469,6 +472,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
             {
                 int count = Backups.ImportModPack(dialog.FileName);
                 Frontend.ShowMessageBox(String.Format(Strings.Menu_Mods_ModPack_Imported, count), MessageBoxImage.Information);
+                PolicyNotice.Show();
             }
             catch (Exception ex)
             {
@@ -531,6 +535,7 @@ namespace Bloxstrap.UI.ViewModels.Settings
 
             ModGenerator.ApplyCursorSet(SelectedCursorSet);
             Frontend.ShowMessageBox(String.Format(Strings.Menu_Mods_CursorSets_Applied, SelectedCursorSet), MessageBoxImage.Information);
+            PolicyNotice.Show();
         }
 
         private void DeleteCursorSet()

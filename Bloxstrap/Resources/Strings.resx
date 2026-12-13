@@ -3505,4 +3505,14 @@ Do you want reistrap to turn them off? This applies the next time Roblox launche
   <data name="Menu.Hotkeys.Screenshots.Description" xml:space="preserve">
     <value>Opens your Roblox screenshots folder while Roblox is open.</value>
   </data>
+  <data name="Dialog.PolicyNotice" xml:space="preserve">
+    <value>Roblox has said that launchers must follow its Terms of Use. These reistrap features could conflict with them:
+
+- Multi-instance launching
+- Replacing in-app assets with mods
+- Switching channels and blocking or pinning updates
+- Closing Roblox's crash handler
+
+[Read Roblox's post](https://devforum.roblox.com/t/a-reminder-about-third-party-apps-launchers-and-extensions/5027773)</value>
+  </data>
 </root>

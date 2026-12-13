@@ -6682,5 +6682,11 @@ namespace Bloxstrap.Resources {
                 return ResourceManager.GetString("Menu.Hotkeys.Screenshots.Description", resourceCulture);
             }
         }
+        
+        public static string Dialog_PolicyNotice {
+            get {
+                return ResourceManager.GetString("Dialog.PolicyNotice", resourceCulture);
+            }
+        }
     }
 }

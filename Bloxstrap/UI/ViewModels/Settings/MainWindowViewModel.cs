@@ -80,6 +80,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
             App.State.Save();
             App.FastFlags.Save();
 
+            bool enabling = PolicyNotice.IsBeingEnabled(App.PendingSettingTasks.Values);
+
             foreach (var pair in App.PendingSettingTasks)
             {
                 var task = pair.Value;
@@ -92,6 +94,8 @@ namespace Bloxstrap.UI.ViewModels.Settings
             }
 
             App.PendingSettingTasks.Clear();
+
+            PolicyNotice.Show(enabling);
 
             if (notify)
                 RequestSaveNoticeEvent?.Invoke(this, EventArgs.Empty);
